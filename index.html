@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fawad Raza | Frontend Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          animation: { 'fade-in': 'fadeIn 0.6s ease-out forwards' },
+          keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300" 
+      x-data="{ darkMode: false, mobileMenu: false }" 
+      x-init="
+        darkMode = localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (darkMode) document.documentElement.classList.add('dark');
+        $nextTick(() => lucide.createIcons());
+      "
+      @darkmode.window="darkMode = $event.detail; localStorage.setItem('darkMode', darkMode); document.documentElement.classList.toggle('dark', darkMode); lucide.createIcons();">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-blue-600 dark:text-blue-400">FR</a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8">
+        <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Corner -->
+      <div class="flex items-center gap-3">
+        <!-- Dark Mode -->
+        <button @click="
+          darkMode = !darkMode;
+          localStorage.setItem('darkMode', darkMode);
+          document.documentElement.classList.toggle('dark', darkMode);
+          lucide.createIcons();
+        " class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+
+        <!-- Mobile Menu -->
+        <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2">
+          <i data-lucide="menu" class="w-6 h-6" x-show="!mobileMenu"></i>
+          <i data-lucide="x" class="w-6 h-6" x-show="mobileMenu"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div x-show="mobileMenu" x-transition class="md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+      <div class="px-4 py-6 space-y-4 text-center">
+        <a href="#about" @click="mobileMenu = false" class="block hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="#projects" @click="mobileMenu = false" class="block hover:text-blue-600 dark:hover:text-blue-400">Projects</a>
+        <a href="#contact" @click="mobileMenu = false" class="block hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+      <div class="text-center max-w-4xl mx-auto">
+        <img src="assets/images/fawad-hero.webp" alt="Fawad Raza" class="w-40 h-40 rounded-full mx-auto mb-6 object-cover shadow-2xl border-4 border-white dark:border-slate-800" />
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-blue-600 dark:text-blue-400">Fawad Raza</span></h1>
+        <p class="text-xl text-slate-600 dark:text-slate-300 mb-8">Frontend Developer | HTML, CSS, JavaScript, React, Tailwind</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#projects" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">View Work</a>
+          <a href="#contact" class="px-8 py-3 border-2 border-slate-300 dark:border-slate-700 rounded-lg font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all hover:scale-105">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION  -->
+    <section id="about" class="py-20 px-4">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-12">About Me</h2>
+        <div class="max-w-3xl mx-auto space-y-6">
+          <p class="text-lg leading-relaxed">
+            Passionate Frontend Developer with 2+ years of experience building modern, accessible web applications. I specialize in creating seamless user experiences using Tailwind CSS, React, and vanilla JavaScript.
+          </p>
+          <p class="text-lg leading-relaxed">
+            When I'm not coding, you'll find me exploring new design trends or contributing to open-source projects.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">HTML/CSS</span>
+            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">Tailwind CSS</span>
+            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">JavaScript</span>
+            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">React</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 px-4 bg-slate-100 dark:bg-slate-800">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12">Featured Projects</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Project 1 -->
+          <article class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+            <div class="h-56 overflow-hidden">
+              <img src="assets/images/project1.webp" alt="E-Commerce" class="w-full h-full object-cover object-top" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">E-Commerce Store</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">React + Tailwind store with cart & filters</p>
+              <div class="flex gap-2 mb-4">
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">React</span>
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">Tailwind</span>
+              </div>
+              <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">View Project</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+            <div class="h-56 overflow-hidden">
+              <img src="assets/images/project2.webp" alt="JS Quiz" class="w-full h-full object-cover object-top" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Advanced JS Quiz App</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Pure JS: Timer, Difficulty, Progress Bar</p>
+              <div class="flex gap-2 mb-4">
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">JavaScript</span>
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">HTML/CSS</span>
+              </div>
+              <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">View Project</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+            <div class="h-56 overflow-hidden">
+              <img src="assets/images/project3.webp" alt="Task App" class="w-full h-full object-cover object-top" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Task Tracker App</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Drag & drop, real-time updates</p>
+              <div class="flex gap-2 mb-4">
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">JavaScript</span>
+                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-xs">CSS</span>
+              </div>
+              <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">View Project</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION  -->
+    <section id="contact" class="py-20 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-8">Let's Work Together</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-300 mb-8">
+          Have a project in mind? I'd love to hear from you. Let's create something amazing.
+        </p>
+        <a href="mailto:fawad@example.com" class="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105 shadow-lg">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          Say Hello
+        </a>
+      </div>
+    </section>
+
+  </main>
+<!-- FOOTER  -->
+  <footer class="py-8 px-4 text-center text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <p>© 2025 Fawad Raza. All rights reserved.</p>
+  </footer>
+
+  <!-- Icons Load -->
+  <script>
+    document.addEventListener('alpine:init', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
